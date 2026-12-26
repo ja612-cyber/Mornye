@@ -83,7 +83,10 @@ internal fun hasReportedImpellerSurfaceAnr(sdk: Int, manufacturer: String, model
             model.equals("Infinix X676C", ignoreCase = true)) ||
         // Mornye #1122: AudioService timed out while the main thread was in surface teardown.
         (sdk == 37 && manufacturer.equals("google", ignoreCase = true) &&
-            model.equals("Pixel 10 Pro", ignoreCase = true))
+            model.equals("Pixel 10 Pro", ignoreCase = true)) ||
+        // Nothing Phone (2a) / A142: AudioService timed out in FlutterJNI.nativeSurfaceDestroyed.
+        (sdk == 37 && manufacturer.equals("nothing", ignoreCase = true) &&
+            model.equals("A142", ignoreCase = true))
 
 internal fun flutterRendererShellArgs(): Array<String> =
     if (shouldDisableImpeller()) arrayOf("--enable-impeller=false") else emptyArray()
